@@ -1,0 +1,772 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Quantitative relations between sparse domination, matrix weights and Bloom commutator bounds on finite dyadic systems},
+  pdfauthor={Dmitry Serikov}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\lean}[1]{\nolinkurl{#1}}
+\newcommand{\leannote}[1]{\par\smallskip\noindent{\footnotesize Lean: #1.\par}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\ave}[1]{\langle#1\rangle}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ch}{\operatorname{lev}}
+
+\title[Sparse domination, matrix weights and Bloom commutators]{Quantitative relations between sparse domination, matrix weights and Bloom commutator bounds on finite dyadic systems}
+\author{Dmitry Serikov}
+\email{dmitry.serikoff@gmail.com}
+\subjclass[2020]{Primary 42B20; Secondary 42B25, 47B47, 60G42, 68V20}
+\keywords{sparse domination, matrix weights, commutators, Bloom BMO, $A_2$ constant}
+\date{December 2026}
+
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\begin{abstract}
+For bilinear forms on a finite set with a nested sequence of partitions and a doubling measure we prove, with explicit constants, the equivalence of five conditions stated in terms of the dyadic $A_2$ constants of the system: bounds on $L^2(w)$, local sparse domination of every order $t>1$, bounds on $L^2(W)$ for matrix weights, two-weight Bloom bounds for the first commutator, and one-weight bounds for commutators with indicators. A scalar bound $\varphi([w]_{A_2})$ gives the bound $Cn^2D[W]_{A_2}^{3/2}\varphi(cD^2[W]_{A_2}^2)$ for $n\times n$ weights. For forms locally dominated by sparse forms of order one we prove a Bloom bound for commutators of order $m$ with the factor $([\mu]_{A_2}[\lambda]_{A_2})^{(m+1)/2}$ and show that the total power $m+1$ is optimal. All theorems, propositions and lemmas are formalised in Lean~4. The qualitative implications on $\R^d$ are due to Laukkarinen and Lorist and to Isralowitz, Pott and Treil.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Sparse domination reduces weighted estimates for a singular operator to estimates for positive averaging forms. Laukkarinen and Lorist~\cite{LL} recently showed that domination of a bilinear form by sparse forms already implies its domination by convex body sparse forms, and that it implies sparse domination of the iterated commutators. The introduction of~\cite{LL} also records that, away from the endpoints, weighted bounds imply sparse form domination, with three consequences for operators on $\R^d$:
+\begin{enumerate}[label=(\alph*)]
+\item weighted bounds and sparse domination are equivalent principles;
+\item a scalar bound $\norm{T}_{L^p(w)\to L^p(w)}\le\phi([w]_{A_p})$ implies, for every $n$, a bound $\psi([W]_{A_p})$ on $L^p(W;\C^n)$ with some increasing function $\psi$;
+\item Muckenhoupt weighted estimates for $T$ imply Bloom weighted estimates for the commutators $[b,T]$.
+\end{enumerate}
+The second version of~\cite{LL} announces a further development in joint work with S.~Pott and D.~Rule, \emph{New connections between sparse domination, weights, and commutators}~\cite{LLPR}, which is in preparation. None of these implications is new. We prove them with explicit constants in a discrete model, one finite dyadic system and $p=2$, and formalise the proofs in Lean~4.
+
+\subsection*{Setting}
+Let $X$ be a finite set with a measure $\sigma$ which is positive at every point, and let $\cD_0,\cD_1,\dots,\cD_N$ be partitions of $X$, each refining the previous one, with $\cD_0=\{X\}$ and $\cD_N$ the partition into points. The elements of $\cD_k$ are called cells of level $k$. We assume that there is a constant $D\ge1$ such that $\sigma(Q)\le D\sigma(Q')$ whenever $Q\in\cD_k$, $Q'\in\cD_{k+1}$ and $Q'\subseteq Q$. A bilinear form is given by a matrix $L\colon X\times X\to\C$,
+\[
+\Lambda(f,g)=\sum_{x,y\in X}L(x,y)f(x)g(y).
+\]
+For a weight $w\colon X\to(0,\infty)$ put $\norm{f}_{L^2(w)}^2=\sum_x\sigma(x)w(x)\abs{f(x)}^2$ and let $[w]_{A_2}$ be the maximum of $\ave{w}_Q\ave{w^{-1}}_Q$ over all cells; this is the dyadic $A_2$ constant with respect to the given partitions. For a function $W$ on $X$ whose values are positive definite $n\times n$ matrices let $[W]_{A_2}$ be the least $K$ with $\ave{W^{-1}}_Q\le K\ave{W}_Q^{-1}$ for all cells, that is, the maximum of $\norm{\ave{W}_Q^{1/2}\ave{W^{-1}}_Q^{1/2}}^2$. For vector-valued $f,g$ we write
+\[
+\Lambda(f,g)=\sum_{x,y}L(x,y)\,g(y)^*f(x)=\sum_{j=1}^n\Lambda(f_j,\bar g_j),
+\]
+the action of the form on each component. All constants below are independent of $X$, of the partitions and of the depth $N$.
+
+\subsection*{Results}
+
+\begin{theorem}\label{thm:A}
+Suppose that $\abs{\Lambda(f,g)}\le\varphi(K)\norm{f}_{L^2(w)}\norm{g}_{L^2(w^{-1})}$ for all $K$, all weights $w$ with $[w]_{A_2}\le K$ and all $f,g$, where $\varphi\ge0$. Then for all $n\ge1$ and all $n\times n$ weights with $[W]_{A_2}\le K$
+\[
+\abs{\Lambda(f,g)}\le155648\,n^2D\,K^{3/2}\,\varphi\bigl(16(8DK+1)^2\bigr)\,\norm{f}_{L^2(W)}\norm{g}_{L^2(W^{-1})}.
+\]
+\end{theorem}
+\leannote{\lean{matrixBound_of_scalarBound}}
+
+Note that this detour loses powers of $K$: for linear $\varphi(K)=cK$ the right-hand side grows like $K^{7/2}$; the sharp power $K^{3/2}$ is obtained when $\Lambda$ is dominated by sparse forms of order $1$ (Theorem~\ref{thm:matrix} with $C,\Lambda_0$ independent of $t$).
+
+For $b\colon X\to\R$ and $m\ge0$ the commutator form of order $m$ is
+\[
+\Lambda_b^m(f,g)=\sum_{x,y}L(x,y)\,(b(y)-b(x))^m f(x)g(y).
+\]
+We say that $\Lambda$ is locally dominated by sparse forms of order $t$ with constants $C,\Lambda_0$ if for every cell $Q$ and all $f,g$ supported in $Q$ there is a family $\cS$ with Carleson constant $\Lambda_0$ (Definition~\ref{def:carleson}) such that
+\begin{equation}\label{eq:localsparse}
+\abs{\Lambda(f,g)}\le C\sum_{P\in\cS,\,P\subseteq Q}\sigma(P)\,\ave{\abs f^t}_P^{1/t}\ave{\abs g^t}_P^{1/t},
+\end{equation}
+where only cells $P$ of level at least that of $Q$ are counted.
+
+\begin{theorem}\label{thm:B}
+Let $\Lambda_a$, $a\in A$, be forms on systems with a common doubling constant $D$, and suppose that $\abs{L_a(x,x)}\le c\,\sigma_a(x)$ for all $a$ and $x$. Let $m\ge1$. The following are equivalent.
+\begin{enumerate}[label=(\roman*)]
+\item\label{B1} There is $\varphi\ge0$ with $\abs{\Lambda_a(f,g)}\le\varphi(K)\norm f_{L^2(w)}\norm g_{L^2(w^{-1})}$ whenever $[w]_{A_2}\le K$.
+\item\label{B2} For every $t>1$ the forms $\Lambda_a$ are locally dominated by sparse forms of order $t$ with constants independent of $a$.
+\item\label{B3} For every $n$ there is $\psi_n\ge0$ with $\abs{\Lambda_a(f,g)}\le\psi_n(K)\norm f_{L^2(W)}\norm g_{L^2(W^{-1})}$ whenever $W$ is an $n\times n$ weight with $[W]_{A_2}\le K$.
+\item\label{B4} There is $\chi\ge0$ such that, whenever $[\mu]_{A_2},[\lambda]_{A_2}\le K$, $B>0$ and $\ave{\abs{b-\ave b_Q}}_Q\le B\ave{(\mu/\lambda)^{1/2}}_Q$ for all cells $Q$,
+\[
+\abs{(\Lambda_a)_b^1(f,g)}\le B\,\chi(K)\norm f_{L^2(\mu)}\norm g_{L^2(\lambda^{-1})}.
+\]
+\item\label{B5} There is $\chi'\ge0$ with $\abs{(\Lambda_a)_{\1_E}^m(f,g)}\le\chi'(K)\norm f_{L^2(w)}\norm g_{L^2(w^{-1})}$ for all $E\subseteq X_a$ whenever $[w]_{A_2}\le K$.
+\end{enumerate}
+\end{theorem}
+\leannote{\lean{domination_tfae}, \lean{System}}
+
+The constants in each step are explicit and are listed in Table~\ref{tab:steps}. The hypothesis on the diagonal is used only for \ref{B5}$\Rightarrow$\ref{B1}; it cannot be omitted, since commutators do not see the diagonal of $L$, and it follows from any bound $\abs{\Lambda_a(f,g)}\le c\norm f_{L^2}\norm g_{L^2}$.
+
+\begin{table}[ht]
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Implication & Resulting constant or function & Proved in\\
+\midrule
+\ref{B1}$\Rightarrow$\ref{B2} & $C=4\varphi\bigl((t/(t-1))^2\bigr)$, $\Lambda_0=4$ & Proposition~\ref{prop:converse}\\
+\ref{B2}$\Rightarrow$\ref{B3} & $\psi_n(K)=9728\,C\Lambda_0\,n^2D\,K^{3/2}$ at $t=t(D,K)$ & Theorem~\ref{thm:matrix}\\
+\ref{B3}$\Rightarrow$\ref{B4} & $\chi(K)=\psi_2(2K+4096D^2K^3)$ & Theorem~\ref{thm:matrixbloom}\\
+\ref{B4}$\Rightarrow$\ref{B5} & $\chi'(K)=2\chi(K)$ & Proposition~\ref{prop:indicator}\\
+\ref{B5}$\Rightarrow$\ref{B1} & $\varphi(K)=4\chi'(K)+c$ & Proposition~\ref{prop:average}\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The steps in the proof of Theorem~\ref{thm:B}; here $t(D,K)=\frac{4(8DK+1)}{32DK+3}$.}\label{tab:steps}
+\end{table}
+
+For commutators of higher order we start from sparse domination with averages of order one.
+
+\begin{theorem}\label{thm:C}
+Let $\Lambda$ be locally dominated by sparse forms of order $1$ with constants $C,\Lambda_0$. Let $m\ge1$, let $\mu,\lambda$ be weights and put $\eta=(\mu/\lambda)^{1/(2m)}$. If $\ave{\abs{b-\ave b_Q}}_Q\le B\ave{\eta}_Q$ for all cells $Q$, then
+\[
+\abs{\Lambda_b^m(f,g)}\le c_m\,C\Lambda_0\,(DB)^m\bigl([\mu]_{A_2}[\lambda]_{A_2}\bigr)^{\frac{m+1}2}\norm f_{L^2(\mu)}\norm g_{L^2(\lambda^{-1})},\qquad c_m=512\,(m+1)^3\,m!\,48^m.
+\]
+\end{theorem}
+\leannote{\lean{bloom_iterated}}
+
+\begin{theorem}\label{thm:D}
+For all $m\ge0$ and $M\ge1$ there are a system with $D=2$, a form which is locally dominated by sparse forms of order $1$ with $C=2$ and $\Lambda_0=3$, a weight with $[w]_{A_2}\le4M$, a function $b$ with $\ave{\abs{b-\ave b_Q}}_Q\le2$ for all cells and non-zero $f,g$ with
+\[
+\abs{\Lambda_b^m(f,g)}\ge\tfrac12M^{m+1}\,\norm f_{L^2(w)}\norm g_{L^2(w^{-1})}.
+\]
+\end{theorem}
+\leannote{\lean{bloom_sharp}}
+
+Thus for $\mu=\lambda=w$ the power $[w]_{A_2}^{m+1}$ in Theorem~\ref{thm:C} is optimal.
+
+\subsection*{Relation to the literature}
+That matrix weighted bounds follow from convex body domination, with the power $3/2$ of the matrix $A_2$ constant, is due to Nazarov, Petermichl, Treil and Volberg~\cite{NPTV}; for general $p$ see~\cite{CIM}. The power $3/2$ is sharp for the Hilbert transform~\cite{DPTV}. The reverse H\"older inequality for the scalar weights attached to a matrix weight is used in the same way in~\cite[Lemma~5.2]{NPTV}. The proof of Theorem~\ref{thm:A} follows the route indicated in the Remark after Theorem~A in~\cite{LL}, which combines the passage from weighted bounds to sparse bounds, matrix weighted estimates for sparse forms (see also~\cite[Theorem~1.3]{KNV}) and the self-improvement of the scalar weights attached to a matrix weight \cite{NPTV,Lau}. The passage from weighted bounds to sparse bounds is the one of~\cite{LL}, which rests on the $A_1$ weights of Coifman and Rochberg~\cite{CR}. Theorem~\ref{thm:kernel} is a variant for factorised kernels of the dyadic theorem~\cite[Theorem~3.5]{LL}, with the same stopping and randomisation argument \cite[Lemmas~3.3 and~3.4]{LL}, and Proposition~\ref{prop:average} is the counterpart for weighted bounds of~\cite[Proposition~4.8]{LL}.
+
+Two-weight bounds for commutators originate with Bloom~\cite{Bloom}; see Holmes, Lacey and Wick~\cite{HLW}, and Holmes and Wick~\cite{HW} for iterated commutators. For Calder\'on--Zygmund operators and $1<p<\infty$, Lerner, Ombrosi and Rivera-R\'ios proved, in \cite{LORR17} for $m=1$ and in \cite[Theorem~1.1]{LORR19} for all $m$, the bound with the weight $(\mu/\lambda)^{1/(pm)}$ and the power $\frac{m+1}2\max\{1,\frac1{p-1}\}$ of $[\mu]_{A_p}[\lambda]_{A_p}$; Theorem~\ref{thm:C} is the counterpart for $p=2$, and Lemmas~\ref{lem:osc} and~\ref{lem:iterate} follow their arguments. The sharpness of the total power $m+1$ for equal weights is due to Chung, Pereyra and P\'erez~\cite{CPP}. For different weights, the optimality of the individual powers is a more delicate matter, studied by Lerner, Lorist and Ombrosi~\cite{LLO}, and Theorem~\ref{thm:D} says nothing about it. That bounds on $L^p(W)$ for matrix $A_p$ weights imply two-weight bounds for commutators is due to Isralowitz, Pott and Treil: by \cite[Lemma~1.3]{IPT}, if $\norm T_{L^p(W)}\le\phi([W]_{A_p})$, then $[b,T]$ maps $L^p(\mu)$ to $L^p(\lambda)$ with norm at most $\norm b_*\,\phi\bigl(3^{p/p'}([\mu]_{A_p}+[\lambda]_{A_p})+1\bigr)$, where $\norm b_*$ is a two-weight mean oscillation; the block weight in the proof goes back to \cite{GPTV}. Theorem~\ref{thm:matrixbloom} is this lemma for $p=2$ and scalar weights; our addition is Proposition~\ref{prop:block}, which bounds $\norm b_*$ by Bloom's oscillation with explicit constants. The linear bound for sparse forms in Proposition~\ref{prop:sparse_form_p2} uses the two-maximal-function argument of Cruz-Uribe, Martell and P\'erez~\cite{CMP} and Moen~\cite{Moen}, and the sharp reverse H\"older inequality in terms of the Fujii--Wilson constant is due to Hyt\"onen and P\'erez~\cite{HP}.
+
+\begin{remark}\label{rem:homog}
+The weight $\eta=(\mu/\lambda)^{1/(2m)}$ in Theorem~\ref{thm:C} cannot be replaced by $\nu=(\mu/\lambda)^{1/2}$ when $m\ge2$. Indeed, replacing $\mu$ by $s\mu$ leaves $[\mu]_{A_2}$ unchanged and multiplies $\norm f_{L^2(\mu)}$ by $s^{1/2}$. If $b$ satisfies the oscillation condition with $\nu$ and $B$, it satisfies the condition for the new weight with $s^{-1/2}B$. An estimate with the factor $B^m$ would therefore be improved by $s^{(1-m)/2}$, and letting $s\to\infty$ would give $\Lambda_b^m=0$.
+\end{remark}
+
+\subsection*{Scope and related formalisations}
+The results concern one finite dyadic system and $p=2$; weights and sparse families are taken with respect to its cells, and apply to forms adapted to the partitions such as sparse forms (Proposition~\ref{prop:sparse_form_p2}). Discretisations of non-dyadic singular integrals are therefore excluded (Remark~\ref{rem:hilbert}), and a passage to $\R^d$ would need dilated cubes \cite[Lemma~4.1]{LL} or adjacent lattices \cite[Theorem~3.1]{LN}. Theorem~\ref{thm:B} contains general symbols only for $m=1$, since Theorem~\ref{thm:C} starts from sparse domination of order one and weighted bounds give only orders $t>1$. All theorems, propositions and lemmas are formalised in Lean~4 (v4.36.0) with Mathlib; the remarks are not. The names of the formal statements are given after each result, and Appendix~\ref{app:index} lists all declarations.
+
+Among related Lean~4 libraries on $\R^d$ with Lebesgue measure, \texttt{formal-papers}~\cite{FormalPapers} formalises the sparse-operator $A_2$ bound (\nolinkurl{PaperLib/Analysis/HarmonicAnalysis/DyadicSparseA2.lean}), the Fujii--Wilson reverse H\"older inequality (\nolinkurl{ReverseHolder.lean}) and Lerner's sparse domination (\nolinkurl{SparseDominationA2.lean}); Tau~Ceti~\cite{TauCeti} (revision \texttt{a6aa384}, 22 December 2026) contains dyadic maximal functions and Calder\'on--Zygmund decompositions, without matrix weights or Bloom commutators. The present development is self-contained over Mathlib for a finite set with an arbitrary doubling filtration, matrix weights and commutators.
+
+\begin{remark}\label{rem:hilbert}
+The truncated Hilbert kernels satisfy none of the conditions of Theorem~\ref{thm:B} uniformly in the depth. Let $N\ge1$, $X=\{0,\dots,2^N-1\}$, $\sigma(x)=2^{-N}$, let the cells of level $k$ be the dyadic intervals of $2^{N-k}$ points, and put $L(x,y)=2^{-N}/(x-y)$ for $x\ne y$ and $L(x,x)=0$. Then $D=2$, and $\abs{\Lambda(f,g)}\le\pi\norm f_{L^2}\norm g_{L^2}$ by Hilbert's inequality. Let $s_x=2^{-N}(x+\frac12)-\frac12$, and let $w(x)=\abs{s_x}^{1/2}$ if $s_x>0$ and $w(x)=\abs{s_x}^{-1/2}$ if $s_x<0$. Then $[w]_{A_2}\le\frac{25}8$. To see this, let first $Q\neq X$ be a cell. It lies in one half of $X$. If it does not contain one of the two central points, then $\abs s$ varies on $Q$ by a factor of at most $2$, so that $\ave w_Q\ave{w^{-1}}_Q\le\sqrt2$; if it does, and $\delta=\sigma(Q)$, then $\ave{\abs s^{1/2}}_Q\le\delta^{1/2}$ and, by convexity, $\ave{\abs s^{-1/2}}_Q\le\delta^{-1}\int_0^\delta u^{-1/2}\,du=2\delta^{-1/2}$. For $Q=X$ the two averages are both equal to the mean of $\ave{\abs s^{1/2}}\le2^{-1/2}$ and $\ave{\abs s^{-1/2}}\le2^{3/2}$ over a half, so that their product is at most $\frac{25}8$. On the other hand, for $f=\1_{\{2^{N-1}\}}$ and $g=\1_{\{2^{N-1}-1\}}$ one has $\abs{\Lambda(f,g)}=2^{-N}$ and
+\[
+\norm f_{L^2(w)}\norm g_{L^2(w^{-1})}=2^{-N}2^{-(N+1)/2}.
+\]
+Hence \ref{B1} fails for this family, and by Theorem~\ref{thm:B} so do the other conditions. The $A_2$ constant of $w$ over all intervals is unbounded in $N$.
+\end{remark}
+
+\section{Averages and families of cells}
+
+For $f\colon X\to\R$ and a cell $Q$ put $\ave f_Q=\sigma(Q)^{-1}\sum_{x\in Q}\sigma(x)f(x)$, and $\ave f_{t,Q}=\ave{f^t}_Q^{1/t}$ for $f\ge0$. We write $Q_k(x)$ for the cell of level $k$ containing $x$. A function is called $k$-measurable if it is constant on the cells of level $k$. If $h$ is $k$-measurable then
+\begin{equation}\label{eq:tower}
+\sum_x\sigma(x)h(x)\ave f_{Q_k(x)}=\sum_x\sigma(x)h(x)f(x).
+\end{equation}
+\leannote{\lean{Filt}, \lean{Doubling}, \lean{Meas}, \lean{avg}, \lean{sum_avg}, \lean{avg_le_of_sum}, \lean{avg_holder}, \lean{avg_succ_le}}
+
+A family $\cS$ of cells is a set of pairs $(k,Q)$ with $Q\in\cD_k$; a set which is a cell of several levels may occur several times. We write $\1_\cS(k,x)=1$ if $(k,Q_k(x))\in\cS$ and $0$ otherwise. With this convention
+\[
+\sum_{P\in\cS}\sigma(P)a_P=\sum_{k=0}^N\sum_x\sigma(x)\1_\cS(k,x)a_{Q_k(x)}.
+\]
+
+\begin{definition}\label{def:carleson}
+The family $\cS$ has Carleson constant $\Lambda_0$ if for every $i$ and every cell $Q\in\cD_i$ the sum of $\sigma(P)$ over all $P\in\cS$ of level at least $i$ contained in $Q$ is at most $\Lambda_0\sigma(Q)$.
+\end{definition}
+
+\begin{lemma}\label{lem:sparse}
+Let $\cS$ have Carleson constant $\Lambda_0>0$. There are functions $e_0,\dots,e_N\ge0$ with $\sum_ke_k\le1$ and $\sum_{x\in P}\sigma(x)e_k(x)=\Lambda_0^{-1}\sigma(P)$ for all $P\in\cS$ of level $k$, the sum being $0$ for the other cells of level $k$. Consequently, if $a_k$ is $k$-measurable and $a_k\le A$ for all $k$, with $A\ge0$, then
+\[
+\sum_{P\in\cS}\sigma(P)a_P\le\Lambda_0\sum_x\sigma(x)A(x).
+\]
+\end{lemma}
+\begin{proof}
+Construct $e_k$ by descending induction on $k$. Let $R=1-\sum_{l>k}e_l\ge0$. For $P\in\cS$ of level $k$, the Carleson condition gives $\sigma(P)+\Lambda_0\sum_{x\in P}\sigma(x)(1-R(x))\le\Lambda_0\sigma(P)$, that is, $\ave R_P\ge\Lambda_0^{-1}$. Put $e_k=\Lambda_0^{-1}R/\ave R_P\le R$ on $P$, and $e_k=0$ on the cells of level $k$ outside $\cS$. For the second statement write $\sigma(P)a_P=\Lambda_0\sum_{x\in P}\sigma(x)e_k(x)a_k(x)$ and sum.
+\end{proof}
+\leannote{\lean{Carleson}, \lean{Carleson.sparse}, \lean{Carleson.embed}}
+
+\subsection*{Stopping families}
+Let $H^i_j\ge0$, $i\in I$, $0\le j\le N$, be functions on $X$, where $I$ is finite, let $\cS_0$ be a family of cells and let $\tau\ge\max(1,2\abs I)$. Define $\cS$ recursively: $X\in\cD_0$ is selected, and if $j$ is the level of the last selected cell containing $x$ of level at most $k$, then $Q_{k+1}(x)$ is selected if it belongs to $\cS_0$ or if $\ave{H^i_j}_{Q_{k+1}(x)}>\tau\ave{H^i_j}_{Q_j(x)}$ for some $i$.
+
+\begin{lemma}\label{lem:stopping}
+If $\cS_0$ has Carleson constant $\Lambda_0$, then $\cS$ has Carleson constant $2(1+\Lambda_0)$. If $P\in\cS$ has level $j$, $P'\subseteq P$ is a cell, and no cell of $\cS$ of level greater than $j$ and at most that of $P'$ contains $P'$, then $\ave{H^i_j}_{P'}\le\tau\ave{H^i_j}_P$ for all $i$.
+\end{lemma}
+\begin{proof}
+The second statement is the definition of $\cS$. For the first fix a cell $Q$ of level $i_0$, and let $A$ be the sum of $\sigma(P)$ over the cells of $\cS$ in $Q$ of level at least $i_0$. The first such cells are disjoint and contribute at most $\sigma(Q)$, and those in $\cS_0$ at most $\Lambda_0\sigma(Q)$. Every other one is selected because of some $i$ and a selected cell $P\subseteq Q$ preceding it. For fixed $P$ and $i$ these cells are disjoint subsets of $P$ on which $\ave{H^i_j}>\tau\ave{H^i_j}_P$, so their total measure is at most $\tau^{-1}\sigma(P)$. Hence $A\le\sigma(Q)+\Lambda_0\sigma(Q)+\abs I\tau^{-1}A$, and $\abs I\tau^{-1}\le\frac12$.
+\end{proof}
+\leannote{\lean{par}, \lean{Stop}, \lean{stop_carleson}, \lean{avg_le_of_par}}
+
+\section{Maximal functions and reverse H\"older inequalities}
+
+The first estimate of Lemma~\ref{lem:maximal} is Doob's inequality; the second is the theorem of Coifman and Rochberg~\cite{CR} for the present maximal function. In Lemma~\ref{lem:RH}, part~(a) is \cite[Lemma~4.1]{NPTV} and part~(b) is \cite[Theorem~2.3]{HP} in the dyadic form of \cite[Theorem~4.2]{NPTV}; the proof of~(b) given here is different. We include the proofs because we need explicit constants.
+
+For $f\ge0$ and $j\le k\le N$ let $M_{j,k}f(x)=\max_{j\le l\le k}\ave f_{Q_l(x)}$. If $M_{j,k+1}f(x)\ne M_{j,k}f(x)$ then $M_{j,k+1}f(x)=\ave f_{Q_{k+1}(x)}$. Hence by \eqref{eq:tower}, for every function $\beta$ and every $(k+1)$-measurable $h$,
+\begin{equation}\label{eq:jump}
+\sum_x\sigma h\bigl(\beta(M_{j,k+1}f)-\beta(M_{j,k}f)\bigr)f=\sum_x\sigma h\bigl(\beta(M_{j,k+1}f)-\beta(M_{j,k}f)\bigr)M_{j,k+1}f .
+\end{equation}
+The next two estimates follow from this identity by summation over $k$.
+\leannote{\lean{mx}, \lean{jump_sum}}
+
+\begin{lemma}\label{lem:maximal}
+Let $f\ge0$, $p>1$, and let $h\ge0$ be $j$-measurable. Then
+\[
+\sum_x\sigma h\,(M_{j,k}f)^p\le\Bigl(\frac p{p-1}\Bigr)^p\sum_x\sigma h f^p.
+\]
+If $0<\delta<1$ and $f$ does not vanish identically, then for every cell $Q$ of level $k$
+\[
+\ave{(M_{0,N}f)^\delta}_Q\le\frac1{1-\delta}\,(M_{0,k}f)^\delta\big|_Q.
+\]
+\end{lemma}
+\begin{proof}
+For $0\le u\le v$ Young's inequality gives $v^p-u^p\le\frac p{p-1}(v^{p-1}-u^{p-1})v$. With $\beta(s)=s^{p-1}$ in \eqref{eq:jump} and summation over the levels, $\sum\sigma h(M_{j,k}f)^p\le\frac p{p-1}\sum\sigma h(M_{j,k}f)^{p-1}f$, and H\"older's inequality gives the first claim. For the second, the weighted arithmetic--geometric mean inequality gives $v^\delta-u^\delta\le\frac\delta{1-\delta}(u^{\delta-1}-v^{\delta-1})v$ for $0<u\le v$. With $\beta(s)=-s^{\delta-1}$ and summation over the levels from $k$ to $N$,
+\[
+\ave{(M_{0,N}f)^\delta}_Q\le(M_{0,k}f)^\delta+\frac\delta{1-\delta}(M_{0,k}f)^{\delta-1}\ave f_Q\le\frac1{1-\delta}(M_{0,k}f)^\delta\quad\text{on }Q.\qedhere
+\]
+\end{proof}
+\leannote{\lean{maximal_Lp}, \lean{avg_mx_rpow_le}}
+
+We say that $w$ satisfies the Fujii--Wilson condition with constant $K$ if $\ave{M_{j,N}w}_Q\le K\ave w_Q$ for all $j$ and $Q\in\cD_j$. The condition is stable under sums, because $M_{j,N}$ is subadditive.
+
+\begin{lemma}\label{lem:RH}
+\textup{(a)} If $[w]_{A_2}\le K$, then $w$ satisfies the Fujii--Wilson condition with constant $4K$.\\
+\textup{(b)} If $w>0$ satisfies the condition with constant $K$ and $0<\eps\le1$, $2\eps DK\le1$, then $\ave{w^{1+\eps}}_Q\le2\ave w_Q^{1+\eps}$ for all cells $Q$.
+\end{lemma}
+\begin{proof}
+(a) By convexity of $s\mapsto s^{-2}$ we have $\ave{w^{-1}}_P\ge\ave{w^{1/2}}_P^{-2}$, so $\ave w_P\le K\ave{w^{1/2}}_P^2$ for every cell. Hence $M_{j,N}w\le K(M_{j,N}w^{1/2})^2$, and Lemma~\ref{lem:maximal} with $p=2$ applies.
+
+(b) Let $Q\in\cD_j$, $M_k=M_{j,k}w$, and denote by $V$, $Y$ and $Y_0$ the averages over $Q$ of $M_N^{1+\eps}$, $M_N^\eps w$ and $\ave w_Q^\eps w$. Write $M_N^\eps=\ave w_Q^\eps+\sum_k(M_{k+1}^\eps-M_k^\eps)$. The $k$-th term is $(k+1)$-measurable, and where it is not zero, $M_N=M_{k+1,N}w$. The Fujii--Wilson condition, applied to each term, gives $V\le KY$. On the other hand $M_{k+1}\le DM_k$, and for $0<u\le v\le Du$ one has $(v^\eps-u^\eps)v\le\eps D(v^{1+\eps}-u^{1+\eps})$. With \eqref{eq:jump} for $\beta(s)=s^\eps$ this gives $Y\le Y_0+\eps DV$. Hence $Y\le Y_0+\eps DKY$ and $\ave{w^{1+\eps}}_Q\le Y\le2Y_0=2\ave w_Q^{1+\eps}$.
+\end{proof}
+\leannote{\lean{FujiiWilson}, \lean{FujiiWilson.sum}, \lean{fujiiWilson_of_A2}, \lean{reverse_holder}}
+
+\section{Domination of kernels}
+
+The following theorem is the common source of sparse bounds for vector-valued functions and for commutators. It is a variant for factorised kernels of~\cite[Theorem~3.5]{LL}, and the proof uses the same stopping and randomisation argument.
+
+\begin{theorem}\label{thm:kernel}
+Let $\Lambda$ be locally dominated by sparse forms of order $t\ge1$ with constants $C,\Lambda_0$. Let $K\colon X\times X\to\C$, and suppose that for every $k$ and all $x,y$ in the same cell of level $k$
+\[
+K(x,y)=\sum_{i\in J}F_i^k(x)G_i^k(y),\qquad\abs{F_i^k}\le\Phi^k_{\kappa(i)},\quad\abs{G_i^k}\le\Psi^k_{\kappa(i)},
+\]
+where $J$ and $I\neq\varnothing$ are finite sets and $\kappa\colon J\to I$. Then there is a family $\cS$ with Carleson constant $2$ such that
+\[
+\Bigl\lvert\sum_{x,y}L(x,y)K(x,y)\Bigr\rvert\le64\abs I^2C\Lambda_0\sum_{P\in\cS}\sigma(P)\sum_{i\in J}\ave{\Phi^{\ch P}_{\kappa(i)}}_{t,P}\ave{\Psi^{\ch P}_{\kappa(i)}}_{t,P},
+\]
+where $\ch P$ is the level of $P$.
+\end{theorem}
+\begin{proof}
+Let $\cS$ be the stopping family of Lemma~\ref{lem:stopping} for the functions $(\Phi_i^j)^t$, $(\Psi_i^j)^t$, $i\in I$, with $\tau=4\abs I$ and $\cS_0=\varnothing$. For $x,y\in X$ there is exactly one $k$ such that $Q_k(x)=Q_k(y)\in\cS$ and no cell of $\cS$ of larger level contains both points. Hence $\sum L K=\sum_{P\in\cS}T_P$, where $T_P$ is the sum of $L(x,y)K(x,y)$ over $x,y\in P$ which are not in a common cell of $\cS$ of level greater than $k=\ch P$.
+
+Fix $P$ and let $P_1,P_2,\dots$ be the maximal cells of $\cS$ in $P$ of level greater than $k$. Let $\eps_1,\eps_2,\dots$ be independent random signs, and put $s(x)=\eps_r$ for $x\in P_r$ and $s(x)=0$ if $x$ is in none of them. Then $\E(1+s(x))(1-s(y))$ is $0$ if $x,y$ are in the same $P_r$, and $1$ otherwise. Consequently
+\[
+T_P=\E\sum_{i\in J}\Lambda\bigl(\1_P(1+s)F_i^k,\1_P(1-s)G_i^k\bigr).
+\]
+Apply \eqref{eq:localsparse} on $P$ to each term. If a cell $P'\subseteq P$ of the dominating family is contained in some $P_r$, then one of the two functions vanishes on $P'$. Otherwise Lemma~\ref{lem:stopping} bounds the averages of order $t$ of $\Phi$ and $\Psi$ on $P'$ by $\tau^{1/t}\le\tau$ times those on $P$, and the corresponding term is at most $4\tau^2\sigma(P')\ave{\Phi}_{t,P}\ave{\Psi}_{t,P}$. The sum of $\sigma(P')$ is at most $\Lambda_0\sigma(P)$, and $4\tau^2=64\abs I^2$. (Without the estimate $\tau^{1/t}\le\tau$ one obtains $4(4\abs I)^{2/t}$ in place of $64\abs I^2$, as in~\cite[Theorem~3.5]{LL}; the simpler constant suffices here, since $t$ will be close to $1$.)
+\end{proof}
+\leannote{\lean{LocalSparse}, \lean{form}, \lean{pavg}, \lean{sum_sign_product}, \lean{kernel_domination}}
+
+\section{Scalar weights}
+
+\begin{proposition}\label{prop:converse}
+Suppose that $\abs{\Lambda(f,g)}\le\varphi(K)\norm f_{L^2(w)}\norm g_{L^2(w^{-1})}$ whenever $[w]_{A_2}\le K$, with $\varphi\ge0$. Then for every $t>1$ the form $\Lambda$ is locally dominated by sparse forms of order $t$ with constants $C=4\varphi\bigl((t/(t-1))^2\bigr)$ and $\Lambda_0=4$.
+\end{proposition}
+\begin{proof}
+Let $f,g$ be supported in $Q\in\cD_j$. For $\theta>0$ put $U=(M_{0,N}(\abs f^t+\theta))^{1/t}$ and $V=(M_{0,N}(\abs g^t+\theta))^{1/t}$. By the second part of Lemma~\ref{lem:maximal} with $\delta=1/t$, the weight $w=V/U$ satisfies $[w]_{A_2}\le(1-\delta)^{-2}=(t/(t-1))^2$: on a cell $P\in\cD_k$ one has $U\ge(M_{0,k}(\abs f^t+\theta))^{1/t}$, which is constant there, and similarly for $V$. As $\abs f\le U$ and $\abs g\le V$,
+\[
+\norm f_{L^2(w)}^2\le\sum_x\sigma\abs fV,\qquad\norm g_{L^2(w^{-1})}^2\le\sum_x\sigma\abs gU.
+\]
+Let $\cS$ be the stopping family for $\abs f^t$ and $\abs g^t$ with $\tau=4$, where $\cS_0$ consists of the cells of level $j$. It has Carleson constant $4$. For $x\in Q$ every average of $\abs g^t$ over a cell containing $x$ is at most $4$ times the average over some $P\in\cS$ with $x\in P\subseteq Q$, so that
+\[
+(M_{0,N}\abs g^t)^{1/t}(x)\le4\sum_{x\in P\in\cS,\,P\subseteq Q}\ave{\abs g}_{t,P}.
+\]
+Multiplying by $\sigma\abs f$, summing and using $\ave{\abs f}_P\le\ave{\abs f}_{t,P}$, we obtain, with $\Sigma$ the sum on the right of \eqref{eq:localsparse}, that $\sum\sigma\abs fV\le4\Sigma+\theta^{1/t}\sum\sigma\abs f$, and the same with $f$ and $g$ exchanged. Now let $\theta\to0$.
+\end{proof}
+\leannote{\lean{ScalarA2}, \lean{ScalarBound}, \lean{scalarA2_quotient}, \lean{localSparse_of_scalarBound}}
+
+\begin{proposition}\label{prop:sparse_form_p2}
+Let $\cS$ have Carleson constant $\Lambda_0>0$ and let $f,g\ge0$. Then
+\[
+\sum_{P\in\cS}\sigma(P)\ave f_P\ave g_P\le4\Lambda_0[w]_{A_2}\norm f_{L^2(w)}\norm g_{L^2(w^{-1})}.
+\]
+Equivalently, the operator $A_\cS f=\sum_{P\in\cS}\ave f_P\1_P$ satisfies $\norm{A_\cS f}_{L^2(w)}\le4\Lambda_0[w]_{A_2}\norm f_{L^2(w)}$.
+\end{proposition}
+\begin{proof}
+Let $\ave{\cdot}^{w}$ and $M^w$ denote averages and the maximal function for the measure $w\sigma$. Then $\ave f_P\ave g_P=\ave{w^{-1}}_P\ave w_P\ave{fw}^{w^{-1}}_P\ave{g/w}^w_P\le[w]_{A_2}M^{w^{-1}}(fw)M^w(g/w)$ on $P$. Apply Lemma~\ref{lem:sparse}, the Cauchy--Schwarz inequality and Lemma~\ref{lem:maximal} with $p=2$ for the two measures. For the second statement take $g=wA_\cS f$.
+\end{proof}
+\leannote{\lean{sparseForm_le}, \lean{sparseOp_le}}
+
+\section{Matrix weights}\label{sec:matrix}
+
+The following lemma is \cite[Lemma~4.3]{NPTV}.
+
+\begin{lemma}\label{lem:matrixscalar}
+Let $[W]_{A_2}\le K$. Then $[W^{-1}]_{A_2}\le K$, and for every $c\in\C^n\setminus\{0\}$ the scalar weight $x\mapsto c^*W(x)^{-1}c$ has $A_2$ constant at most $K$.
+\end{lemma}
+\begin{proof}
+The first statement holds because inversion reverses the order of positive definite matrices. Let $A=\ave W_Q$, $d=A^{-1}c$ and $u=c^*A^{-1}c$. The Cauchy--Schwarz inequality gives $u^2=\abs{c^*d}^2\le(c^*W^{-1}c)(d^*Wd)$ at every point, so the average of $(c^*W^{-1}c)^{-1}$ over $Q$ is at most $u^{-2}d^*Ad=u^{-1}$, whereas the average of $c^*W^{-1}c$ is at most $Ku$.
+\end{proof}
+\leannote{\lean{MatrixA2}, \lean{MatrixA2.inv}, \lean{MatrixA2.scalar}, \lean{dot_sq_le_qf}, \lean{qf_le_of_inv_le}}
+
+\begin{theorem}\label{thm:matrix}
+Let $K\ge1$, $s=8DK$ and $t=\frac{4(s+1)}{4s+3}$. If $\Lambda$ is locally dominated by sparse forms of order $t$ with constants $C,\Lambda_0$, then for all $n\times n$ weights with $[W]_{A_2}\le K$
+\[
+\abs{\Lambda(f,g)}\le9728\,C\Lambda_0\,n^2D\,K^{3/2}\norm f_{L^2(W)}\norm g_{L^2(W^{-1})}.
+\]
+\end{theorem}
+\begin{proof}
+For each cell $Q$ write $\ave{W^{-1}}_Q=B_Q^*B_Q$ with $B_Q$ invertible. For $x,y\in Q$
+\[
+g(y)^*f(x)=\bigl(B_Qg(y)\bigr)^*\bigl((B_Q^{-1})^*f(x)\bigr),
+\]
+which is a sum of $n$ products. Theorem~\ref{thm:kernel} with $\abs I=1$, $\Phi^k=\abs{(B_Q^{-1})^*f}$ and $\Psi^k=\abs{B_Qg}$ on $Q\in\cD_k$ gives a family $\cS$ with Carleson constant $2$ and
+\begin{equation}\label{eq:reduced}
+\abs{\Lambda(f,g)}\le64\,C\Lambda_0\,n\sum_{P\in\cS}\sigma(P)\ave{\abs{(B_P^{-1})^*f}}_{t,P}\ave{\abs{B_Pg}}_{t,P}.
+\end{equation}
+
+Let $M$ be a matrix with rows $c_1^*,\dots,c_n^*$. The Cauchy--Schwarz inequality for $W$ gives $\abs{Mf}^2\le a_M\cdot f^*Wf$ with $a_M=\sum_ic_i^*W^{-1}c_i$. By Lemma~\ref{lem:matrixscalar} and Lemma~\ref{lem:RH}(a) the weight $a_M$ satisfies the Fujii--Wilson condition with constant $4K$, and Lemma~\ref{lem:RH}(b) with $\eps=1/s$ yields $\ave{a_M^{1+\eps}}_P\le2\ave{a_M}_P^{1+\eps}$. For $M=(B_P^{-1})^*$ we have $\ave{a_M}_P=\tr\bigl(M\ave{W^{-1}}_PM^*\bigr)=n$. With $q=\frac{4(s+1)}{2s+3}$, so that $\frac1t=\frac1{2(1+\eps)}+\frac1q$, H\"older's inequality gives
+\[
+\ave{\abs{(B_P^{-1})^*f}}_{t,P}\le\sqrt{2n}\,\ave{(f^*Wf)^{1/2}}_{q,P}.
+\]
+The same argument for $W^{-1}$ and $M=B_P$, where now $\ave{a_M}_P=\tr(B_P\ave W_PB_P^*)\le nK$, gives
+\[
+\ave{\abs{B_Pg}}_{t,P}\le\sqrt{2nK}\,\ave{(g^*W^{-1}g)^{1/2}}_{q,P}.
+\]
+
+It remains to estimate $\sum_{P\in\cS}\sigma(P)\ave u_{q,P}\ave v_{q,P}$ for $u,v\ge0$. By Lemma~\ref{lem:sparse} it is at most $2\sum\sigma(M_{0,N}u^q)^{1/q}(M_{0,N}v^q)^{1/q}$. Put $\rho=2/q=\frac{2s+3}{2s+2}$, so that $\frac\rho{\rho-1}=2s+3$. By Lemma~\ref{lem:maximal},
+\[
+\sum_x\sigma(M_{0,N}u^q)^{2/q}\le(2s+3)^\rho\sum_x\sigma u^2\le2(2s+3)\sum_x\sigma u^2,
+\]
+because $2s+3\le2^{2s+2}$. Hence the sum is at most $4(2s+3)\norm u_{L^2}\norm v_{L^2}\le76DK\norm u_{L^2}\norm v_{L^2}$. Inserting the three estimates in \eqref{eq:reduced} we obtain the constant $64n\cdot2n\sqrt K\cdot76DK=9728n^2DK^{3/2}$.
+\end{proof}
+\leannote{\lean{matrixBound_of_localSparse}, \lean{pavg_le_of_reverse}, \lean{sparse_pavg_le}, \lean{MatrixBound}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+Since $D\ge1$ and $[W]_{A_2}\ge1$ we may assume $K\ge1$. For the value of $t$ in Theorem~\ref{thm:matrix} one has $\frac t{t-1}=4(8DK+1)$. By Proposition~\ref{prop:converse} the form is locally dominated by sparse forms of order $t$ with $C\Lambda_0=16\varphi\bigl(16(8DK+1)^2\bigr)$, and $16\cdot9728=155648$.
+\end{proof}
+
+\section{Commutators}
+
+\begin{proposition}\label{prop:commsparse}
+Let $\Lambda$ be locally dominated by sparse forms of order $t\ge1$ with constants $C,\Lambda_0$. For all $b$, $m$, $f$, $g$ there is a family $\cS$ with Carleson constant $2$ such that $\abs{\Lambda_b^m(f,g)}$ is at most
+\[
+64(m+1)^2C\Lambda_0\sum_{P\in\cS}\sigma(P)\sum_{i=0}^m\binom mi\ave{\abs{b-\ave b_P}^i\abs f}_{t,P}\ave{\abs{b-\ave b_P}^{m-i}\abs g}_{t,P}.
+\]
+\end{proposition}
+\begin{proof}
+Expand $(b(y)-b(x))^m=\bigl((b(y)-\ave b_P)-(b(x)-\ave b_P)\bigr)^m$ by the binomial theorem and apply Theorem~\ref{thm:kernel} with $I=J=\{0,\dots,m\}$.
+\end{proof}
+\leannote{\lean{cform}, \lean{osc}, \lean{cform_sparse}}
+
+The next lemma is the counterpart of~\cite[Lemma~5.1]{LORR17}, and Lemma~\ref{lem:iterate} is the iteration of~\cite{LORR19}.
+
+\begin{lemma}\label{lem:osc}
+Let $\cS_0$ have Carleson constant $\Lambda_0$, let $\eta\ge0$ and suppose that $\ave{\abs{b-\ave b_Q}}_Q\le B\ave\eta_Q$ for all cells. There is a family $\cS\supseteq\cS_0$ with Carleson constant $2(1+\Lambda_0)$ such that for all $P\in\cS$
+\[
+\abs{b-\ave b_P}\le2DB\sum_{P'\in\cS,\,P'\subseteq P}\ave\eta_{P'}\1_{P'}\quad\text{on }P,
+\]
+where the sum is over cells of level at least that of $P$.
+\end{lemma}
+\begin{proof}
+Take the stopping family for $H_j=\abs{b-\ave b_{Q_j(\cdot)}}$ with $\tau=2$. Let $x\in P$ and let $P=P_0,P_1,\dots,P_r$ be the cells of $\cS$ containing $x$, ordered by level from $\ch P$ on. The cell $P_{l+1}$ is contained in a cell $R$ of the preceding level for which $P_l$ is the last selected cell, so
+\[
+\abs{\ave b_{P_{l+1}}-\ave b_{P_l}}\le\ave{\abs{b-\ave b_{P_l}}}_{P_{l+1}}\le D\ave{\abs{b-\ave b_{P_l}}}_R\le2D\ave{\abs{b-\ave b_{P_l}}}_{P_l}\le2DB\ave\eta_{P_l}.
+\]
+Similarly $\abs{b(x)-\ave b_{P_r}}\le2B\ave\eta_{P_r}$, because $\{x\}$ is a cell. Add these inequalities.
+\end{proof}
+\leannote{\lean{BloomBMO}, \lean{tail}, \lean{osc_le_tail}}
+
+\begin{lemma}\label{lem:iterate}
+In the situation of Lemma~\ref{lem:osc} put $Tf=\eta A_\cS f$. For all $f\ge0$, $i\ge0$ and $P\in\cS$
+\[
+\ave{\abs{b-\ave b_P}^if}_P\le(2DB)^i\,i!\,\ave{T^if}_P.
+\]
+\end{lemma}
+\begin{proof}
+Let $U_k=\sum_{l\ge k}\1_\cS(l,\cdot)\ave\eta_{Q_l(\cdot)}$. It suffices to show $\sum\sigma hU_k^if\le i!\sum\sigma hT^if$ for all $k$-measurable $h\ge0$, by induction on $i$. Since $U_k^{i+1}\le(i+1)\sum_{l\ge k}\1_\cS(l,\cdot)\ave\eta_{Q_l}U_l^i$, the induction hypothesis for the $l$-measurable functions $h\1_\cS(l,\cdot)\ave\eta_{Q_l}$ gives
+\[
+\sum_x\sigma hU_k^{i+1}f\le(i+1)!\sum_{l\ge k}\sum_x\sigma h\1_\cS(l,\cdot)\ave\eta_{Q_l}T^if=(i+1)!\sum_{l\ge k}\sum_x\sigma h\1_\cS(l,\cdot)\,\eta\,\ave{T^if}_{Q_l},
+\]
+where we used \eqref{eq:tower} twice. The last sum is at most $\sum\sigma h\,\eta A_\cS T^if$.
+\end{proof}
+\leannote{\lean{wOp}, \lean{pow_sum_le}, \lean{sum_tail_pow_le}, \lean{avg_osc_pow_le}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+Let $\cS_0$ be the family of Proposition~\ref{prop:commsparse} for $t=1$ and $\cS$ that of Lemma~\ref{lem:osc}; its Carleson constant is $6$. By Lemma~\ref{lem:iterate} and $\binom mi i!(m-i)!=m!$,
+\[
+\abs{\Lambda_b^m(f,g)}\le64(m+1)^2C\Lambda_0(2DB)^mm!\sum_{i=0}^m\sum_{P\in\cS_0}\sigma(P)\ave{T^i\abs f}_P\ave{T^{m-i}\abs g}_P.
+\]
+Let $w_i=\mu^{1-i/m}\lambda^{i/m}$. H\"older's inequality gives $[w_i]_{A_2}\le[\mu]_{A_2}^{1-i/m}[\lambda]_{A_2}^{i/m}$, and $\eta^2w_{i+1}=w_i$. Hence, by Proposition~\ref{prop:buckley},
+\begin{align*}
+\norm{Tu}_{L^2(w_{i+1})}&=\norm{A_\cS u}_{L^2(w_i)}\le24[w_i]_{A_2}\norm u_{L^2(w_i)},\\
+\norm{Tv}_{L^2(w_{i-1}^{-1})}&=\norm{A_\cS v}_{L^2(w_i^{-1})}\le24[w_i]_{A_2}\norm v_{L^2(w_i^{-1})}.
+\end{align*}
+Apply Proposition~\ref{prop:buckley} to the $i$-th form with the weight $w_i$ and iterate these bounds, $i$ times from $w_0=\mu$ and $m-i$ times from $w_m^{-1}=\lambda^{-1}$. The $i$-th form is at most
+\[
+8\cdot24^m\prod_{j=0}^m[w_j]_{A_2}\norm f_{L^2(\mu)}\norm g_{L^2(\lambda^{-1})},\qquad\prod_{j=0}^m[w_j]_{A_2}\le\bigl([\mu]_{A_2}[\lambda]_{A_2}\bigr)^{\frac{m+1}2}.\qedhere
+\]
+\end{proof}
+\leannote{\lean{wOp_le}, \lean{bloom_chain}, \lean{scalarA2_interp}}
+
+\section{The remaining implications}
+
+For weights $\mu,\lambda$ and $b\colon X\to\R$ let
+\[
+W=\begin{pmatrix}\mu+b^2\lambda&b\lambda\\b\lambda&\lambda\end{pmatrix},\qquad W^{-1}=\begin{pmatrix}\mu^{-1}&-b\mu^{-1}\\-b\mu^{-1}&b^2\mu^{-1}+\lambda^{-1}\end{pmatrix}.
+\]
+
+\begin{proposition}\label{prop:block}
+If $[\mu]_{A_2},[\lambda]_{A_2}\le K$ and $\ave{\abs{b-\ave b_Q}}_Q\le B\ave{(\mu/\lambda)^{1/2}}_Q$ for all cells, then
+\[
+[W]_{A_2}\le2K+4096D^2B^2K^3 .
+\]
+\end{proposition}
+\begin{proof}
+For positive definite $A$ and $P$ one has $P\le\tr(PA)A^{-1}$, so $[W]_{A_2}$ is at most the maximum of $\tr(\ave{W^{-1}}_Q\ave W_Q)$. Let $o=b-\ave b_Q$. A direct computation gives
+\[
+\tr\bigl(\ave{W^{-1}}_Q\ave W_Q\bigr)=\ave\mu\ave{\mu^{-1}}+\ave\lambda\ave{\lambda^{-1}}+\ave{\mu^{-1}}\ave{o^2\lambda}-2\ave{o\mu^{-1}}\ave{o\lambda}+\ave{o^2\mu^{-1}}\ave\lambda,
+\]
+all averages being over $Q$. By the Cauchy--Schwarz inequality the mixed term is at most the sum of its two neighbours. To estimate them, apply Lemma~\ref{lem:osc} with $\cS_0$ the cells of the level of $Q$ and $\eta=(\mu/\lambda)^{1/2}$. This gives $\abs o\le2DBA_\cS(\eta\1_Q)$ on $Q$ with Carleson constant $4$, and Proposition~\ref{prop:sparse_form_p2} yields
+\[
+\ave{o^2\lambda}_Q\le(2DB)^2(16K)^2\ave{\eta^2\lambda}_Q=(32DBK)^2\ave\mu_Q .
+\]
+In the same way $\ave{o^2\mu^{-1}}_Q\le(32DBK)^2\ave{\lambda^{-1}}_Q$. Altogether the last three terms are at most $4(32DBK)^2K$.
+\end{proof}
+\leannote{\lean{block}, \lean{blockInv}, \lean{qf_le_trace}, \lean{avg_osc_sq_le}, \lean{block_matrixA2}}
+
+The next theorem is \cite[Lemma~1.3]{IPT} in the present setting; we repeat the short proof.
+
+\begin{theorem}\label{thm:matrixbloom}
+Suppose that $\abs{\Lambda(f,g)}\le\psi(K)\norm f_{L^2(W)}\norm g_{L^2(W^{-1})}$ for all $2\times2$ weights with $[W]_{A_2}\le K$. Then statement \ref{B4} of Theorem~\ref{thm:B} holds for $\Lambda$ with $\chi(K)=\psi(2K+4096D^2K^3)$.
+\end{theorem}
+\begin{proof}
+Replacing $b$ by $b/B$ we may assume $B=1$. Put $F=(f,-bf)$ and $G=(b\bar g,\bar g)$. Then $F^*WF=\mu\abs f^2$, $G^*W^{-1}G=\lambda^{-1}\abs g^2$ and $G(y)^*F(x)=(b(y)-b(x))f(x)g(y)$. Hence $\Lambda(F,G)=\Lambda_b^1(f,g)$, and Proposition~\ref{prop:block} applies.
+\end{proof}
+\leannote{\lean{BloomBound}, \lean{bloomBound_of_matrixBound}}
+
+\begin{proposition}\label{prop:indicator}
+Suppose that \ref{B4} holds for $\Lambda$ with $\chi\ge0$. Then for all $m\ge1$, all $E\subseteq X$ and all weights with $[w]_{A_2}\le K$ one has $\abs{\Lambda_{\1_E}^m(f,g)}\le2\chi(K)\norm f_{L^2(w)}\norm g_{L^2(w^{-1})}$.
+\end{proposition}
+\begin{proof}
+Let $E^c=X\setminus E$. As $(\1_E(y)-\1_E(x))^m$ is $1$ on $E^c\times E$, $(-1)^m$ on $E\times E^c$ and $0$ elsewhere,
+\[
+\Lambda_{\1_E}^m(f,g)=\Lambda_{\1_E}^1(\1_{E^c}f,\1_Eg)+(-1)^{m+1}\Lambda_{\1_E}^1(\1_Ef,\1_{E^c}g).
+\]
+Apply \ref{B4} to both terms with $\mu=\lambda=w$ and $B=1$.
+\end{proof}
+\leannote{\lean{IndicatorBound}, \lean{indicatorBound_of_bloomBound}}
+
+The following converse, by the same averaging over random sets, is proved for sparse domination in~\cite[Proposition~4.8]{LL}.
+
+\begin{proposition}\label{prop:average}
+Let $m\ge0$ and suppose that $\abs{\Lambda_{\1_E}^m(f,g)}\le\chi(K)\norm f_{L^2(w)}\norm g_{L^2(w^{-1})}$ for all $E\subseteq X$ whenever $[w]_{A_2}\le K$, with $\chi\ge0$, and that $\abs{L(x,x)}\le c\,\sigma(x)$. Then $\abs{\Lambda(f,g)}\le(4\chi(K)+c)\norm f_{L^2(w)}\norm g_{L^2(w^{-1})}$ whenever $[w]_{A_2}\le K$.
+\end{proposition}
+\begin{proof}
+Let $E$ be a random subset of $X$ which contains each point independently with probability $\frac12$. For $x\ne y$ the event $x\notin E$, $y\in E$ has probability $\frac14$, and on it $\1_E(y)-\1_E(x)=1$. Hence
+\[
+\sum_{x\ne y}L(x,y)f(x)g(y)=4\,\E\,\Lambda_{\1_E}^m(\1_{E^c}f,\1_Eg),
+\]
+which is at most $4\chi(K)\norm f_{L^2(w)}\norm g_{L^2(w^{-1})}$ in absolute value. The diagonal contributes at most $c\sum_x\sigma\abs f\abs g$.
+\end{proof}
+\leannote{\lean{scalarBound_of_indicatorBound}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+The five implications of Table~\ref{tab:steps} have been proved. In \ref{B2}$\Rightarrow$\ref{B3} the order $t$ depends on $K$, and the constants for this order are used; for $K<1$ there are no weights with $[W]_{A_2}\le K$.
+\end{proof}
+
+\section{The example}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}]
+Let $N=3M$ and $X=\{0,\dots,N\}$. The cells of level $k$ are the points $0,\dots,k-1$ and the set $Q_k=\{k,\dots,N\}$. Let $\sigma(j)=2^{-j-1}$ for $j<N$ and $\sigma(N)=2^{-N}$, so that $\sigma(Q_k)=2^{-k}$ and $D=2$. Let
+\[
+\Lambda(f,g)=\sum_{k=0}^N\sigma(Q_k)\ave f_{Q_k}\ave g_{Q_k},\qquad L(x,y)=\sigma(x)\sigma(y)\sum_{k\le\min(x,y)}2^k .
+\]
+
+\emph{Sparse domination.} The sets $Q_0,\dots,Q_N$ have Carleson constant $2$. Let $f,g$ be supported in a cell $Q$ of level $j$, and add the cells of level $j$ to this family; the Carleson constant is then at most $3$. If $Q=Q_j$, the terms with $k<j$ add up to at most $\sum_{k<j}2^{k-j}\le1$ times the term with $k=j$. If $Q=\{z\}$ with $z<j$, then $\abs{\Lambda(f,g)}\le\sigma(z)^2\abs{f(z)g(z)}2^{z+1}=\sigma(z)\abs{f(z)g(z)}$. In both cases \eqref{eq:localsparse} holds with $C=2$.
+
+\emph{The weight.} Let $w=\sigma$. For every cell $\ave w_Q\le\sigma(Q)$, because $w\le\sigma(Q)$ on $Q$, and $\ave{w^{-1}}_Q=\abs Q/\sigma(Q)$. Hence $[w]_{A_2}\le N+1\le4M$.
+
+\emph{The function.} Let $b(j)=j$. Then $\ave{b-k}_{Q_k}=\sum_{l=k+1}^N2^{k-l}\le1$, so $\ave{\abs{b-\ave b_{Q_k}}}_{Q_k}\le2$.
+
+\emph{The lower bound.} Let $f=w^{-1}\1_{\{x\ge2M\}}$ and $g=\1_{\{y\le M\}}$. Then $\norm f_{L^2(w)}^2=\norm g_{L^2(w^{-1})}^2=M+1$. For $x\ge2M$ and $y\le M$ one has $\abs{b(y)-b(x)}\ge M$ and $L(x,y)f(x)\ge\sigma(y)2^y=\frac12$, and the factor $(b(y)-b(x))^m$ has the same sign for all these pairs. Thus $\abs{\Lambda_b^m(f,g)}\ge\frac12(M+1)^2M^m\ge\frac12M^{m+1}\norm f_{L^2(w)}\norm g_{L^2(w^{-1})}$.
+\end{proof}
+\leannote{\lean{tails}, \lean{tmass}, \lean{tkernel}, \lean{tlocalSparse}, \lean{tdoubling}, \lean{scalarA2_self}, \lean{tbmo}}
+
+\appendix
+\section{Index of the formalisation}\label{app:index}
+
+The library is written for Lean~4.36.0 and Mathlib~4.36.0. It uses no axioms besides \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. A cell is represented by its level and one of its points, and an estimate between averages over cells of level $k$ is proved by summation against non-negative $k$-measurable functions. The complete list of declarations follows; all names are in the namespace \texttt{SparseMatrixBloom}.
+
+%INDEX-BEGIN%
+\medskip\noindent\textbf{Filtration} (33).\enspace{\footnotesize\raggedright \lean{Filt},
+\lean{Meas},
+\lean{nested_le},
+\lean{Meas.mono},
+\lean{csum},
+\lean{avg},
+\lean{csum_meas},
+\lean{csum_comm},
+\lean{csum_mul_meas},
+\lean{csum_pos},
+\lean{csum_mono},
+\lean{avg_meas},
+\lean{avg_mono},
+\lean{avg_congr},
+\lean{avg_mul_meas},
+\lean{avg_const},
+\lean{avg_of_meas},
+\lean{avg_nonneg},
+\lean{avg_pos},
+\lean{avg_add},
+\lean{avg_sum},
+\lean{avg_smul},
+\lean{avg_depth},
+\lean{sum_avg},
+\lean{avg_le_of_sum},
+\lean{cellWeight},
+\lean{cellWeight_nonneg},
+\lean{avg_eq_sum},
+\lean{sum_holder},
+\lean{avg_holder},
+\lean{Doubling},
+\lean{avg_succ_le},
+\lean{Doubling.one_le}.\par}
+
+\medskip\noindent\textbf{Maximal} (19).\enspace{\footnotesize\raggedright \lean{mx},
+\lean{mx_meas},
+\lean{mx_le_succ},
+\lean{mx_mono},
+\lean{avg_le_mx},
+\lean{mx_le},
+\lean{mx_nonneg},
+\lean{mx_split},
+\lean{jump_sum},
+\lean{young_jump},
+\lean{mx_self_bound},
+\lean{maximal_Lp},
+\lean{concave_jump},
+\lean{avg_mx_rpow_le},
+\lean{FujiiWilson},
+\lean{power_jump},
+\lean{reverse_holder},
+\lean{fujiiWilson_of_A2},
+\lean{FujiiWilson.sum}.\par}
+
+\medskip\noindent\textbf{Stopping} (22).\enspace{\footnotesize\raggedright \lean{ind},
+\lean{ind_nonneg},
+\lean{Carleson},
+\lean{ind_meas},
+\lean{Carleson.sparse},
+\lean{Carleson.embed},
+\lean{par},
+\lean{Stop},
+\lean{Sel},
+\lean{par_of_sel},
+\lean{par_of_not_sel},
+\lean{par_le},
+\lean{par_succ_of_not},
+\lean{par_mono},
+\lean{stop_par},
+\lean{par_meas},
+\lean{stop_meas},
+\lean{avg_le_of_par},
+\lean{mem_of_initial},
+\lean{stop_carleson},
+\lean{carleson_empty},
+\lean{carleson_level}.\par}
+
+\medskip\noindent\textbf{Domination} (18).\enspace{\footnotesize\raggedright \lean{pavg},
+\lean{pavg_nonneg},
+\lean{pavg_meas},
+\lean{pavg_one},
+\lean{pavg_mono},
+\lean{pavg_smul},
+\lean{avg_le_pavg},
+\lean{cellInd},
+\lean{cellInd_nonneg},
+\lean{cellInd_meas},
+\lean{sum_cellInd},
+\lean{form},
+\lean{LocalSparse},
+\lean{sgn},
+\lean{sum_sgn},
+\lean{sum_sgn_mul},
+\lean{sum_sign_product},
+\lean{kernel_domination}.\par}
+
+\medskip\noindent\textbf{ScalarWeights} (20).\enspace{\footnotesize\raggedright \lean{wnorm},
+\lean{ScalarA2},
+\lean{ScalarA2.mono},
+\lean{ScalarA2.inv},
+\lean{ScalarA2.one_le},
+\lean{ScalarA2.smul},
+\lean{sum_mul_le_wnorm},
+\lean{wnorm_nonneg},
+\lean{wnorm_sq},
+\lean{ScalarBound},
+\lean{scalarA2_quotient},
+\lean{localSparse_of_scalarBound},
+\lean{sparseForm},
+\lean{avg_weighted},
+\lean{maximal_two},
+\lean{sparseForm_le},
+\lean{sparseOp},
+\lean{sum_sparseOp},
+\lean{sparseOp_nonneg},
+\lean{sparseOp_le}.\par}
+
+\medskip\noindent\textbf{MatrixWeights} (35).\enspace{\footnotesize\raggedright \lean{qf},
+\lean{nsq},
+\lean{nsq_nonneg},
+\lean{dot_self},
+\lean{dot_adjoint},
+\lean{re_dot_comm},
+\lean{qf_factor},
+\lean{dot_sq_le},
+\lean{exists_factor},
+\lean{inv_factor},
+\lean{qf_nonneg},
+\lean{qf_pos},
+\lean{dot_sq_le_qf},
+\lean{qf_mulVec_inv},
+\lean{qf_le_of_inv_le},
+\lean{nsq_mulVec_le},
+\lean{mavg},
+\lean{qf_mavg},
+\lean{mavg_meas},
+\lean{mavg_posDef},
+\lean{MatrixA2},
+\lean{MatrixA2.inv},
+\lean{MatrixA2.scalar},
+\lean{MatrixA2.one_le},
+\lean{mnorm},
+\lean{mform},
+\lean{MatrixBound},
+\lean{pavg_le_of_reverse},
+\lean{sparse_pavg_le},
+\lean{factor},
+\lean{factor_spec},
+\lean{order},
+\lean{matrixBound_of_localSparse},
+\lean{order_conj},
+\lean{matrixBound_of_scalarBound}.\par}
+
+\medskip\noindent\textbf{Commutators} (16).\enspace{\footnotesize\raggedright \lean{cform},
+\lean{osc},
+\lean{cform_sparse},
+\lean{BloomBMO},
+\lean{tail},
+\lean{tail_nonneg},
+\lean{osc_le_tail},
+\lean{wOp},
+\lean{wOp_iter_nonneg},
+\lean{pow_sum_le},
+\lean{sum_tail_pow_le},
+\lean{avg_osc_pow_le},
+\lean{wOp_le},
+\lean{bloom_chain},
+\lean{scalarA2_interp},
+\lean{bloom_iterated}.\par}
+
+\medskip\noindent\textbf{Bloom} (18).\enspace{\footnotesize\raggedright \lean{qf_le_trace},
+\lean{block},
+\lean{blockInv},
+\lean{qf_block},
+\lean{qf_blockInv},
+\lean{block_inv},
+\lean{block_posDef},
+\lean{avg_osc_sq_le},
+\lean{block_matrixA2},
+\lean{BloomBound},
+\lean{bloomBound_of_matrixBound},
+\lean{setInd},
+\lean{IndicatorBound},
+\lean{setInd_mem},
+\lean{wnorm_mono},
+\lean{wnorm_two_mul},
+\lean{indicatorBound_of_bloomBound},
+\lean{scalarBound_of_indicatorBound}.\par}
+
+\medskip\noindent\textbf{Equivalence} (2).\enspace{\footnotesize\raggedright \lean{System},
+\lean{domination_tfae}.\par}
+
+\medskip\noindent\textbf{Sharpness} (19).\enspace{\footnotesize\raggedright \lean{tails},
+\lean{tmass},
+\lean{tmass_pos},
+\lean{tcode},
+\lean{tmass_sum},
+\lean{tmoment_sum},
+\lean{tcsum_tail},
+\lean{tcsum_point},
+\lean{tkernel},
+\lean{geom_tail},
+\lean{geom_two},
+\lean{tcarleson},
+\lean{tcarleson'},
+\lean{tlocalSparse},
+\lean{tdoubling},
+\lean{scalarA2_self},
+\lean{tbmo},
+\lean{card_filter_fin},
+\lean{bloom_sharp}.\par}
+
+%INDEX-END%
+
+\begin{thebibliography}{99}
+
+\bibitem{Bloom} S. Bloom, \emph{A commutator theorem and weighted BMO}, Trans. Amer. Math. Soc. \textbf{292} (1985), no.~1, 103--122.
+
+\bibitem{CPP} D. Chung, M.~C. Pereyra and C. P\'erez, \emph{Sharp bounds for general commutators on weighted Lebesgue spaces}, Trans. Amer. Math. Soc. \textbf{364} (2012), no.~3, 1163--1177.
+
+\bibitem{CR} R.~R. Coifman and R. Rochberg, \emph{Another characterization of BMO}, Proc. Amer. Math. Soc. \textbf{79} (1980), no.~2, 249--254.
+
+\bibitem{CIM} D. Cruz-Uribe, J. Isralowitz and K. Moen, \emph{Two weight bump conditions for matrix weights}, Integral Equations Operator Theory \textbf{90} (2018), no.~3, Paper No.~36.
+
+\bibitem{CMP} D. Cruz-Uribe, J.~M. Martell and C. P\'erez, \emph{Sharp weighted estimates for classical operators}, Adv. Math. \textbf{229} (2012), no.~1, 408--441.
+
+\bibitem{DPTV} K. Domelevo, S. Petermichl, S. Treil and A. Volberg, \emph{The matrix $A_2$ conjecture fails}, Invent. Math., published online 2026, doi:10.1007/s00222-026-01466-w; arXiv:2402.06961.
+
+\bibitem{FormalPapers} The Formal Papers Authors, \emph{formal-papers}, Lean~4 library, \url{https://github.com/google-deepmind/formal-papers}, tag \texttt{v4.36.0}, 2026.
+
+\bibitem{GPTV} T.~A. Gillespie, S. Pott, S. Treil and A. Volberg, \emph{Logarithmic growth for weighted Hilbert transforms and vector Hankel operators}, J. Operator Theory \textbf{52} (2004), no.~1, 103--112.
+
+\bibitem{HLW} I. Holmes, M.~T. Lacey and B.~D. Wick, \emph{Commutators in the two-weight setting}, Math. Ann. \textbf{367} (2017), no.~1--2, 51--80.
+
+\bibitem{HW} I. Holmes and B.~D. Wick, \emph{Two weight inequalities for iterated commutators with Calder\'on--Zygmund operators}, J. Operator Theory \textbf{79} (2018), no.~1, 33--54.
+
+\bibitem{HP} T. Hyt\"onen and C. P\'erez, \emph{Sharp weighted bounds involving $A_\infty$}, Anal. PDE \textbf{6} (2013), no.~4, 777--818.
+
+\bibitem{IPT} J. Isralowitz, S. Pott and S. Treil, \emph{Commutators in the two scalar and matrix weighted setting}, J. Lond. Math. Soc. (2) \textbf{106} (2022), no.~1, 1--26.
+
+\bibitem{KNV} S. Kakaroumpas, T.~H. Nguyen and D. Vardakis, \emph{Matrix-weighted estimates beyond Calder\'on--Zygmund theory}, Math. Ann. \textbf{394} (2026), no.~3, Paper No.~57.
+
+\bibitem{Lau} A. Laukkarinen, \emph{Convex body domination for a class of multi-scale operators}, J. Fourier Anal. Appl. \textbf{31} (2025), no.~3, Paper No.~41.
+
+\bibitem{LL} A. Laukkarinen and E. Lorist, \emph{Sparse domination implies convex body domination}, preprint, arXiv:2608.24802v2, 10 December 2026; version~1, 25 August 2026.
+
+\bibitem{LLPR} A. Laukkarinen, E. Lorist, S. Pott and D. Rule, \emph{New connections between sparse domination, weights, and commutators}, in preparation, 2026; announced in version~2 of~\cite{LL}.
+
+\bibitem{LLO} A.~K. Lerner, E. Lorist and S. Ombrosi, \emph{Bloom weighted bounds for sparse forms associated to commutators}, Math. Z. \textbf{306} (2024), no.~4, Paper No.~73.
+
+\bibitem{LN} A.~K. Lerner and F. Nazarov, \emph{Intuitive dyadic calculus: the basics}, Expo. Math. \textbf{37} (2019), no.~3, 225--265.
+
+\bibitem{LORR17} A.~K. Lerner, S. Ombrosi and I.~P. Rivera-R\'ios, \emph{On pointwise and weighted estimates for commutators of Calder\'on--Zygmund operators}, Adv. Math. \textbf{319} (2017), 153--181.
+
+\bibitem{LORR19} A.~K. Lerner, S. Ombrosi and I.~P. Rivera-R\'ios, \emph{Commutators of singular integrals revisited}, Bull. Lond. Math. Soc. \textbf{51} (2019), no.~1, 107--119.
+
+\bibitem{Moen} K. Moen, \emph{Sharp weighted bounds without testing or extrapolation}, Arch. Math. (Basel) \textbf{99} (2012), no.~5, 457--466.
+
+\bibitem{NPTV} F. Nazarov, S. Petermichl, S. Treil and A. Volberg, \emph{Convex body domination and weighted estimates with matrix weights}, Adv. Math. \textbf{318} (2017), 279--306.
+
+\bibitem{TauCeti} The Tau Ceti Contributors, \emph{TauCeti}, Lean~4 library, \url{https://github.com/TauCetiProject/TauCeti}, revision \texttt{a6aa384}, 22 December 2026.
+
+\end{thebibliography}
+\end{document}

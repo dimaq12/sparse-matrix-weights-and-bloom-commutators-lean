@@ -1,0 +1,270 @@
+{
+ "offdiagonal_identity": {
+  "worst": 5.329070518200751e-15,
+  "bound": 1e-09,
+  "ok": true,
+  "swapped_roles_error_for_odd_m": 51.05573114684972
+ },
+ "ratio_lp": {
+  "worst": 0.4063240205899998,
+  "bound": 1.0,
+  "ok": true
+ },
+ "ratio_coifman_rochberg": {
+  "worst": 0.9526202255852063,
+  "bound": 1.0,
+  "ok": true
+ },
+ "ratio_fw": {
+  "worst": 0.2713375089179367,
+  "bound": 1.0,
+  "ok": true
+ },
+ "ratio_rh": {
+  "worst": 0.5042261023030525,
+  "bound": 1.0,
+  "ok": true
+ },
+ "ratio_stopping_packing": {
+  "worst": 0.7913294141675724,
+  "bound": 1.0,
+  "ok": true
+ },
+ "pairs_counted_once": {
+  "worst": 0.0,
+  "bound": 0.0,
+  "ok": true
+ },
+ "sign_expectation": {
+  "worst": 0.0,
+  "bound": 0.0,
+  "ok": true
+ },
+ "ratio_buckley_p2": {
+  "worst": 0.3321824183812834,
+  "bound": 1.0,
+  "ok": true
+ },
+ "ratio_matrix_sparse_form": {
+  "worst": 0.006578947368421054,
+  "bound": 1.0,
+  "ok": true
+ },
+ "homogeneity_of_bloom_bound": {
+  "worst": 4.263256414560601e-14,
+  "bound": 1e-06,
+  "ok": true,
+  "growth_under_mu_to_1e4_mu": {
+   "m=1,nu": 0.9999999999999998,
+   "m=1,nu^(1/m)": 0.9999999999999998,
+   "m=2,nu": 99.99999999999996,
+   "m=2,nu^(1/m)": 0.9999999999999992,
+   "m=3,nu": 9999.999999999993,
+   "m=3,nu^(1/m)": 1.0000000000000002
+  }
+ },
+ "block_weight_trace_formula": {
+  "worst": 1.9840040534255903e-14,
+  "bound": 1e-08,
+  "ok": true
+ },
+ "averaging_over_subsets": {
+  "worst": 1.7763568394002505e-15,
+  "bound": 1e-09,
+  "ok": true
+ },
+ "sharpness_example": {
+  "worst": 0.0,
+  "bound": 0.0,
+  "ok": true,
+  "table": {
+   "m=0,M=1": {
+    "a2": 1.375,
+    "oscillation": 0.875,
+    "ratio_over_half_M_power": 2.5
+   },
+   "m=0,M=2": {
+    "a2": 2.33447265625,
+    "oscillation": 0.984375,
+    "ratio_over_half_M_power": 2.125
+   },
+   "m=0,M=4": {
+    "a2": 4.333333849906921,
+    "oscillation": 0.999755859375,
+    "ratio_over_half_M_power": 2.015625
+   },
+   "m=0,M=8": {
+    "a2": 8.333333333333393,
+    "oscillation": 0.9999999403953552,
+    "ratio_over_half_M_power": 2.00048828125
+   },
+   "m=0,M=16": {
+    "a2": 16.333333333333332,
+    "oscillation": 0.9999999999999964,
+    "ratio_over_half_M_power": 2.0000009536743164
+   },
+   "m=1,M=1": {
+    "a2": 1.375,
+    "oscillation": 0.875,
+    "ratio_over_half_M_power": 4.75
+   },
+   "m=1,M=2": {
+    "a2": 2.33447265625,
+    "oscillation": 0.984375,
+    "ratio_over_half_M_power": 4.0625
+   },
+   "m=1,M=4": {
+    "a2": 4.333333849906921,
+    "oscillation": 0.999755859375,
+    "ratio_over_half_M_power": 3.890625
+   },
+   "m=1,M=8": {
+    "a2": 8.333333333333393,
+    "oscillation": 0.9999999403953552,
+    "ratio_over_half_M_power": 3.9068603515625
+   },
+   "m=1,M=16": {
+    "a2": 16.333333333333332,
+    "oscillation": 0.9999999999999964,
+    "ratio_over_half_M_power": 3.945313811302185
+   },
+   "m=2,M=1": {
+    "a2": 1.375,
+    "oscillation": 0.875,
+    "ratio_over_half_M_power": 10.25
+   },
+   "m=2,M=2": {
+    "a2": 2.33447265625,
+    "oscillation": 0.984375,
+    "ratio_over_half_M_power": 8.447916666666666
+   },
+   "m=2,M=4": {
+    "a2": 4.333333849906921,
+    "oscillation": 0.999755859375,
+    "ratio_over_half_M_power": 7.98828125
+   },
+   "m=2,M=8": {
+    "a2": 8.333333333333393,
+    "oscillation": 0.9999999403953552,
+    "ratio_over_half_M_power": 8.025568644205729
+   },
+   "m=2,M=16": {
+    "a2": 16.333333333333332,
+    "oscillation": 0.9999999999999964,
+    "ratio_over_half_M_power": 8.143068306148052
+   },
+   "m=3,M=1": {
+    "a2": 1.375,
+    "oscillation": 0.875,
+    "ratio_over_half_M_power": 24.25
+   },
+   "m=3,M=2": {
+    "a2": 2.33447265625,
+    "oscillation": 0.984375,
+    "ratio_over_half_M_power": 18.796875
+   },
+   "m=3,M=4": {
+    "a2": 4.333333849906921,
+    "oscillation": 0.999755859375,
+    "ratio_over_half_M_power": 17.28369140625
+   },
+   "m=3,M=8": {
+    "a2": 8.333333333333393,
+    "oscillation": 0.9999999403953552,
+    "ratio_over_half_M_power": 17.226293563842773
+   },
+   "m=3,M=16": {
+    "a2": 16.333333333333332,
+    "oscillation": 0.9999999999999964,
+    "ratio_over_half_M_power": 17.48770429333672
+   },
+   "m=4,M=1": {
+    "a2": 1.375,
+    "oscillation": 0.875,
+    "ratio_over_half_M_power": 61.25
+   },
+   "m=4,M=2": {
+    "a2": 2.33447265625,
+    "oscillation": 0.984375,
+    "ratio_over_half_M_power": 44.143229166666664
+   },
+   "m=4,M=4": {
+    "a2": 4.333333849906921,
+    "oscillation": 0.999755859375,
+    "ratio_over_half_M_power": 39.08076171875
+   },
+   "m=4,M=8": {
+    "a2": 8.333333333333393,
+    "oscillation": 0.9999999403953552,
+    "ratio_over_half_M_power": 38.40063087145487
+   },
+   "m=4,M=16": {
+    "a2": 16.333333333333332,
+    "oscillation": 0.9999999999999964,
+    "ratio_over_half_M_power": 38.87557863161783
+   }
+  }
+ },
+ "hilbert_kernel_not_adapted": {
+  "worst": 0.0,
+  "bound": 0.0,
+  "ok": true,
+  "table": {
+   "N=1": {
+    "dyadic_a2": 1.5625,
+    "norm": 1.0,
+    "weighted_norm": 2.0,
+    "lower_bound": 2.0
+   },
+   "N=2": {
+    "dyadic_a2": 1.8410053643193691,
+    "norm": 1.8027756377319948,
+    "weighted_norm": 3.6741288703507977,
+    "lower_bound": 2.8284271247461903
+   },
+   "N=3": {
+    "dyadic_a2": 2.0712897587690304,
+    "norm": 2.354293366779299,
+    "weighted_norm": 5.4595774637900405,
+    "lower_bound": 4.0
+   },
+   "N=4": {
+    "dyadic_a2": 2.249271903485951,
+    "norm": 2.6963402846735773,
+    "weighted_norm": 7.732460239346359,
+    "lower_bound": 5.656854249492381
+   },
+   "N=5": {
+    "dyadic_a2": 2.3819259943780535,
+    "norm": 2.8958381750306885,
+    "weighted_norm": 10.843757081325926,
+    "lower_bound": 8.0
+   },
+   "N=6": {
+    "dyadic_a2": 2.4788285867842554,
+    "norm": 3.0080543908243893,
+    "weighted_norm": 15.201953627597153,
+    "lower_bound": 11.313708498984761
+   },
+   "N=7": {
+    "dyadic_a2": 2.5487920540423135,
+    "norm": 3.0697950660453146,
+    "weighted_norm": 21.356545496364994,
+    "lower_bound": 16.0
+   },
+   "N=8": {
+    "dyadic_a2": 2.5989469268413536,
+    "norm": 3.1032824458634183,
+    "weighted_norm": 30.070877942840287,
+    "lower_bound": 22.627416997969522
+   },
+   "N=9": {
+    "dyadic_a2": 2.6347399165844068,
+    "norm": 3.121267897640649,
+    "weighted_norm": 42.414503945544126,
+    "lower_bound": 32.0
+   }
+  }
+ },
+ "all_ok": true
+}

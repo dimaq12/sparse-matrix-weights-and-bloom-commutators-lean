@@ -1,0 +1,223 @@
+import SparseMatrixBloom
+
+-- Filtration (33 declarations)
+#print axioms SparseMatrixBloom.Filt
+#print axioms SparseMatrixBloom.Meas
+#print axioms SparseMatrixBloom.nested_le
+#print axioms SparseMatrixBloom.Meas.mono
+#print axioms SparseMatrixBloom.csum
+#print axioms SparseMatrixBloom.avg
+#print axioms SparseMatrixBloom.csum_meas
+#print axioms SparseMatrixBloom.csum_comm
+#print axioms SparseMatrixBloom.csum_mul_meas
+#print axioms SparseMatrixBloom.csum_pos
+#print axioms SparseMatrixBloom.csum_mono
+#print axioms SparseMatrixBloom.avg_meas
+#print axioms SparseMatrixBloom.avg_mono
+#print axioms SparseMatrixBloom.avg_congr
+#print axioms SparseMatrixBloom.avg_mul_meas
+#print axioms SparseMatrixBloom.avg_const
+#print axioms SparseMatrixBloom.avg_of_meas
+#print axioms SparseMatrixBloom.avg_nonneg
+#print axioms SparseMatrixBloom.avg_pos
+#print axioms SparseMatrixBloom.avg_add
+#print axioms SparseMatrixBloom.avg_sum
+#print axioms SparseMatrixBloom.avg_smul
+#print axioms SparseMatrixBloom.avg_depth
+#print axioms SparseMatrixBloom.sum_avg
+#print axioms SparseMatrixBloom.avg_le_of_sum
+#print axioms SparseMatrixBloom.cellWeight
+#print axioms SparseMatrixBloom.cellWeight_nonneg
+#print axioms SparseMatrixBloom.avg_eq_sum
+#print axioms SparseMatrixBloom.sum_holder
+#print axioms SparseMatrixBloom.avg_holder
+#print axioms SparseMatrixBloom.Doubling
+#print axioms SparseMatrixBloom.avg_succ_le
+#print axioms SparseMatrixBloom.Doubling.one_le
+
+-- Maximal (19 declarations)
+#print axioms SparseMatrixBloom.mx
+#print axioms SparseMatrixBloom.mx_meas
+#print axioms SparseMatrixBloom.mx_le_succ
+#print axioms SparseMatrixBloom.mx_mono
+#print axioms SparseMatrixBloom.avg_le_mx
+#print axioms SparseMatrixBloom.mx_le
+#print axioms SparseMatrixBloom.mx_nonneg
+#print axioms SparseMatrixBloom.mx_split
+#print axioms SparseMatrixBloom.jump_sum
+#print axioms SparseMatrixBloom.young_jump
+#print axioms SparseMatrixBloom.mx_self_bound
+#print axioms SparseMatrixBloom.maximal_Lp
+#print axioms SparseMatrixBloom.concave_jump
+#print axioms SparseMatrixBloom.avg_mx_rpow_le
+#print axioms SparseMatrixBloom.FujiiWilson
+#print axioms SparseMatrixBloom.power_jump
+#print axioms SparseMatrixBloom.reverse_holder
+#print axioms SparseMatrixBloom.fujiiWilson_of_A2
+#print axioms SparseMatrixBloom.FujiiWilson.sum
+
+-- Stopping (22 declarations)
+#print axioms SparseMatrixBloom.ind
+#print axioms SparseMatrixBloom.ind_nonneg
+#print axioms SparseMatrixBloom.Carleson
+#print axioms SparseMatrixBloom.ind_meas
+#print axioms SparseMatrixBloom.Carleson.sparse
+#print axioms SparseMatrixBloom.Carleson.embed
+#print axioms SparseMatrixBloom.par
+#print axioms SparseMatrixBloom.Stop
+#print axioms SparseMatrixBloom.Sel
+#print axioms SparseMatrixBloom.par_of_sel
+#print axioms SparseMatrixBloom.par_of_not_sel
+#print axioms SparseMatrixBloom.par_le
+#print axioms SparseMatrixBloom.par_succ_of_not
+#print axioms SparseMatrixBloom.par_mono
+#print axioms SparseMatrixBloom.stop_par
+#print axioms SparseMatrixBloom.par_meas
+#print axioms SparseMatrixBloom.stop_meas
+#print axioms SparseMatrixBloom.avg_le_of_par
+#print axioms SparseMatrixBloom.mem_of_initial
+#print axioms SparseMatrixBloom.stop_carleson
+#print axioms SparseMatrixBloom.carleson_empty
+#print axioms SparseMatrixBloom.carleson_level
+
+-- Domination (18 declarations)
+#print axioms SparseMatrixBloom.pavg
+#print axioms SparseMatrixBloom.pavg_nonneg
+#print axioms SparseMatrixBloom.pavg_meas
+#print axioms SparseMatrixBloom.pavg_one
+#print axioms SparseMatrixBloom.pavg_mono
+#print axioms SparseMatrixBloom.pavg_smul
+#print axioms SparseMatrixBloom.avg_le_pavg
+#print axioms SparseMatrixBloom.cellInd
+#print axioms SparseMatrixBloom.cellInd_nonneg
+#print axioms SparseMatrixBloom.cellInd_meas
+#print axioms SparseMatrixBloom.sum_cellInd
+#print axioms SparseMatrixBloom.form
+#print axioms SparseMatrixBloom.LocalSparse
+#print axioms SparseMatrixBloom.sgn
+#print axioms SparseMatrixBloom.sum_sgn
+#print axioms SparseMatrixBloom.sum_sgn_mul
+#print axioms SparseMatrixBloom.sum_sign_product
+#print axioms SparseMatrixBloom.kernel_domination
+
+-- ScalarWeights (20 declarations)
+#print axioms SparseMatrixBloom.wnorm
+#print axioms SparseMatrixBloom.ScalarA2
+#print axioms SparseMatrixBloom.ScalarA2.mono
+#print axioms SparseMatrixBloom.ScalarA2.inv
+#print axioms SparseMatrixBloom.ScalarA2.one_le
+#print axioms SparseMatrixBloom.ScalarA2.smul
+#print axioms SparseMatrixBloom.sum_mul_le_wnorm
+#print axioms SparseMatrixBloom.wnorm_nonneg
+#print axioms SparseMatrixBloom.wnorm_sq
+#print axioms SparseMatrixBloom.ScalarBound
+#print axioms SparseMatrixBloom.scalarA2_quotient
+#print axioms SparseMatrixBloom.localSparse_of_scalarBound
+#print axioms SparseMatrixBloom.sparseForm
+#print axioms SparseMatrixBloom.avg_weighted
+#print axioms SparseMatrixBloom.maximal_two
+#print axioms SparseMatrixBloom.sparseForm_le
+#print axioms SparseMatrixBloom.sparseOp
+#print axioms SparseMatrixBloom.sum_sparseOp
+#print axioms SparseMatrixBloom.sparseOp_nonneg
+#print axioms SparseMatrixBloom.sparseOp_le
+
+-- MatrixWeights (35 declarations)
+#print axioms SparseMatrixBloom.qf
+#print axioms SparseMatrixBloom.nsq
+#print axioms SparseMatrixBloom.nsq_nonneg
+#print axioms SparseMatrixBloom.dot_self
+#print axioms SparseMatrixBloom.dot_adjoint
+#print axioms SparseMatrixBloom.re_dot_comm
+#print axioms SparseMatrixBloom.qf_factor
+#print axioms SparseMatrixBloom.dot_sq_le
+#print axioms SparseMatrixBloom.exists_factor
+#print axioms SparseMatrixBloom.inv_factor
+#print axioms SparseMatrixBloom.qf_nonneg
+#print axioms SparseMatrixBloom.qf_pos
+#print axioms SparseMatrixBloom.dot_sq_le_qf
+#print axioms SparseMatrixBloom.qf_mulVec_inv
+#print axioms SparseMatrixBloom.qf_le_of_inv_le
+#print axioms SparseMatrixBloom.nsq_mulVec_le
+#print axioms SparseMatrixBloom.mavg
+#print axioms SparseMatrixBloom.qf_mavg
+#print axioms SparseMatrixBloom.mavg_meas
+#print axioms SparseMatrixBloom.mavg_posDef
+#print axioms SparseMatrixBloom.MatrixA2
+#print axioms SparseMatrixBloom.MatrixA2.inv
+#print axioms SparseMatrixBloom.MatrixA2.scalar
+#print axioms SparseMatrixBloom.MatrixA2.one_le
+#print axioms SparseMatrixBloom.mnorm
+#print axioms SparseMatrixBloom.mform
+#print axioms SparseMatrixBloom.MatrixBound
+#print axioms SparseMatrixBloom.pavg_le_of_reverse
+#print axioms SparseMatrixBloom.sparse_pavg_le
+#print axioms SparseMatrixBloom.factor
+#print axioms SparseMatrixBloom.factor_spec
+#print axioms SparseMatrixBloom.order
+#print axioms SparseMatrixBloom.matrixBound_of_localSparse
+#print axioms SparseMatrixBloom.order_conj
+#print axioms SparseMatrixBloom.matrixBound_of_scalarBound
+
+-- Commutators (16 declarations)
+#print axioms SparseMatrixBloom.cform
+#print axioms SparseMatrixBloom.osc
+#print axioms SparseMatrixBloom.cform_sparse
+#print axioms SparseMatrixBloom.BloomBMO
+#print axioms SparseMatrixBloom.tail
+#print axioms SparseMatrixBloom.tail_nonneg
+#print axioms SparseMatrixBloom.osc_le_tail
+#print axioms SparseMatrixBloom.wOp
+#print axioms SparseMatrixBloom.wOp_iter_nonneg
+#print axioms SparseMatrixBloom.pow_sum_le
+#print axioms SparseMatrixBloom.sum_tail_pow_le
+#print axioms SparseMatrixBloom.avg_osc_pow_le
+#print axioms SparseMatrixBloom.wOp_le
+#print axioms SparseMatrixBloom.bloom_chain
+#print axioms SparseMatrixBloom.scalarA2_interp
+#print axioms SparseMatrixBloom.bloom_iterated
+
+-- Bloom (18 declarations)
+#print axioms SparseMatrixBloom.qf_le_trace
+#print axioms SparseMatrixBloom.block
+#print axioms SparseMatrixBloom.blockInv
+#print axioms SparseMatrixBloom.qf_block
+#print axioms SparseMatrixBloom.qf_blockInv
+#print axioms SparseMatrixBloom.block_inv
+#print axioms SparseMatrixBloom.block_posDef
+#print axioms SparseMatrixBloom.avg_osc_sq_le
+#print axioms SparseMatrixBloom.block_matrixA2
+#print axioms SparseMatrixBloom.BloomBound
+#print axioms SparseMatrixBloom.bloomBound_of_matrixBound
+#print axioms SparseMatrixBloom.setInd
+#print axioms SparseMatrixBloom.IndicatorBound
+#print axioms SparseMatrixBloom.setInd_mem
+#print axioms SparseMatrixBloom.wnorm_mono
+#print axioms SparseMatrixBloom.wnorm_two_mul
+#print axioms SparseMatrixBloom.indicatorBound_of_bloomBound
+#print axioms SparseMatrixBloom.scalarBound_of_indicatorBound
+
+-- Equivalence (2 declarations)
+#print axioms SparseMatrixBloom.System
+#print axioms SparseMatrixBloom.domination_tfae
+
+-- Sharpness (19 declarations)
+#print axioms SparseMatrixBloom.tails
+#print axioms SparseMatrixBloom.tmass
+#print axioms SparseMatrixBloom.tmass_pos
+#print axioms SparseMatrixBloom.tcode
+#print axioms SparseMatrixBloom.tmass_sum
+#print axioms SparseMatrixBloom.tmoment_sum
+#print axioms SparseMatrixBloom.tcsum_tail
+#print axioms SparseMatrixBloom.tcsum_point
+#print axioms SparseMatrixBloom.tkernel
+#print axioms SparseMatrixBloom.geom_tail
+#print axioms SparseMatrixBloom.geom_two
+#print axioms SparseMatrixBloom.tcarleson
+#print axioms SparseMatrixBloom.tcarleson'
+#print axioms SparseMatrixBloom.tlocalSparse
+#print axioms SparseMatrixBloom.tdoubling
+#print axioms SparseMatrixBloom.scalarA2_self
+#print axioms SparseMatrixBloom.tbmo
+#print axioms SparseMatrixBloom.card_filter_fin
+#print axioms SparseMatrixBloom.bloom_sharp
