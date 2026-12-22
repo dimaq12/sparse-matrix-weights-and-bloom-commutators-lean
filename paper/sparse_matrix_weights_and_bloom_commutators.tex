@@ -404,12 +404,12 @@ Let $\cS_0$ be the family of Proposition~\ref{prop:commsparse} for $t=1$ and $\c
 \[
 \abs{\Lambda_b^m(f,g)}\le64(m+1)^2C\Lambda_0(2DB)^mm!\sum_{i=0}^m\sum_{P\in\cS_0}\sigma(P)\ave{T^i\abs f}_P\ave{T^{m-i}\abs g}_P.
 \]
-Let $w_i=\mu^{1-i/m}\lambda^{i/m}$. H\"older's inequality gives $[w_i]_{A_2}\le[\mu]_{A_2}^{1-i/m}[\lambda]_{A_2}^{i/m}$, and $\eta^2w_{i+1}=w_i$. Hence, by Proposition~\ref{prop:buckley},
+Let $w_i=\mu^{1-i/m}\lambda^{i/m}$. H\"older's inequality gives $[w_i]_{A_2}\le[\mu]_{A_2}^{1-i/m}[\lambda]_{A_2}^{i/m}$, and $\eta^2w_{i+1}=w_i$. Hence, by Proposition~\ref{prop:sparse_form_p2},
 \begin{align*}
 \norm{Tu}_{L^2(w_{i+1})}&=\norm{A_\cS u}_{L^2(w_i)}\le24[w_i]_{A_2}\norm u_{L^2(w_i)},\\
 \norm{Tv}_{L^2(w_{i-1}^{-1})}&=\norm{A_\cS v}_{L^2(w_i^{-1})}\le24[w_i]_{A_2}\norm v_{L^2(w_i^{-1})}.
 \end{align*}
-Apply Proposition~\ref{prop:buckley} to the $i$-th form with the weight $w_i$ and iterate these bounds, $i$ times from $w_0=\mu$ and $m-i$ times from $w_m^{-1}=\lambda^{-1}$. The $i$-th form is at most
+Apply Proposition~\ref{prop:sparse_form_p2} to the $i$-th form with the weight $w_i$ and iterate these bounds, $i$ times from $w_0=\mu$ and $m-i$ times from $w_m^{-1}=\lambda^{-1}$. The $i$-th form is at most
 \[
 8\cdot24^m\prod_{j=0}^m[w_j]_{A_2}\norm f_{L^2(\mu)}\norm g_{L^2(\lambda^{-1})},\qquad\prod_{j=0}^m[w_j]_{A_2}\le\bigl([\mu]_{A_2}[\lambda]_{A_2}\bigr)^{\frac{m+1}2}.\qedhere
 \]
